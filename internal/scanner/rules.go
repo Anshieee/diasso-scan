@@ -159,6 +159,7 @@ var providers = []provider{
 		Hosts: []string{`api\.deepinfra\.com`}, Calls: []string{`\bChatDeepInfra\(`}},
 	{ID: "novita", Name: "Novita AI", Kind: "llm", Calls: []string{`\bChatNovitaAI\(`}, Env: []string{"NOVITA_API_KEY"}, Hosts: []string{`api\.novita\.ai`}},
 	{ID: "hyperbolic", Name: "Hyperbolic", Kind: "llm", Env: []string{"HYPERBOLIC_API_KEY"}, Hosts: []string{`api\.hyperbolic\.(?:xyz|ai)`}},
+	{ID: "baseten", Name: "Baseten", Kind: "llm", Env: []string{"BASETEN_API_KEY"}, Hosts: []string{`inference\.baseten\.co`}},
 	{ID: "aimlapi", Name: "AI/ML API", Kind: "llm", Env: []string{"AIMLAPI_API_KEY"}, Hosts: []string{`api\.aimlapi\.com`}},
 	{ID: "atlascloud", Name: "Atlas Cloud", Kind: "llm", Env: []string{"ATLASCLOUD_API_KEY"}, Hosts: []string{`api\.atlascloud\.ai`}},
 	{ID: "avian", Name: "Avian", Kind: "llm", Env: []string{"AVIAN_API_KEY"}, Hosts: []string{`api\.avian\.io`}},

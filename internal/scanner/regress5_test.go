@@ -170,3 +170,17 @@ func TestXaiGrokSDKAndApiGrokHost(t *testing.T) {
 	})
 	wantTiers(t, inv, map[string]string{"xai": TierCalled})
 }
+
+func TestBasetenOpenAICompat(t *testing.T) {
+	inv, _ := scanTree(t, map[string]string{
+		"requirements.txt": "openai\n",
+		"chat.py": "import os\nfrom openai import OpenAI\n\n" +
+			"client = OpenAI(\n    base_url=\"https://inference.baseten.co/v1\",\n    api_key=os.environ[\"BASETEN_API_KEY\"],\n)\n\n" +
+			"response = client.chat.completions.create(\n    model=\"zai-org/GLM-5.3\",\n    messages=[{\"role\": \"user\", \"content\": \"Explain inference in one sentence.\"}],\n)\n" +
+			"print(response.choices[0].message.content)\n",
+	})
+	wantTiers(t, inv, map[string]string{"baseten": TierCalled})
+	if tierOf(inv, "openai") == TierCalled {
+		t.Errorf("openai should not be marked called when base_url points to inference.baseten.co")
+	}
+}
