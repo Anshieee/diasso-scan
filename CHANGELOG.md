@@ -2,6 +2,10 @@
 
 All notable changes to Diasso Scan, called ai-inventory before v0.4.0. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- xAI is detected from the `@grok/sdk` npm package and from OpenAI-compatible clients pointed at `api.grok.com` (the host used by the current xAI quickstart). `api.x.ai` still counts. (#76)
+
 ## v0.5.16 (2026-12-26)
 
 The AI SDK's evaluate call, base URL defaults read by name, `from google import genai`, and fewer calls read out of text. Rules are at version 22, so a diff against an older baseline prints a rules note.

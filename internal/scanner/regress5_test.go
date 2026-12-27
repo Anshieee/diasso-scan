@@ -149,3 +149,24 @@ func TestSerpAPISearchVendor(t *testing.T) {
 	inv, _ = scanTree(t, map[string]string{"local.py": "from serpapi import Helper\n"})
 	wantTiers(t, inv, map[string]string{"serpapi": TierMentioned})
 }
+
+// Issue #76: xAI was missed for the @grok/sdk npm package and for OpenAI-
+// compatible clients pointed at api.grok.com (the host the xAI quickstart
+// now uses). Env/keys are fake.
+func TestXaiGrokSDKAndApiGrokHost(t *testing.T) {
+	// @grok/sdk (xai-org/xai-sdk-ts), as in the xAI quickstart.
+	inv, _ := scanTree(t, map[string]string{
+		"package.json": `{"dependencies":{"@grok/sdk":"latest"}}`,
+		"index.ts": "import { Grok } from '@grok/sdk';\n\nconst client = new Grok();\n" +
+			"const response = await client.responses.create({\n  model: 'grok-4.7',\n  input: 'Say in one sentence why leaves are green.',\n});\nconsole.log(response.toText());\n",
+	})
+	wantTiers(t, inv, map[string]string{"xai": TierCalled})
+
+	// OpenAI SDK pointed at xAI's current host (api.grok.com).
+	inv, _ = scanTree(t, map[string]string{
+		"requirements.txt": "openai\n",
+		"main.py": "from openai import OpenAI\n\nclient = OpenAI(api_key=\"fake-key\", base_url=\"https://api.grok.com/v1\")\n\n" +
+			"response = client.responses.create(model=\"grok-4.7\", input=\"hi\")\nprint(response.output_text)\n",
+	})
+	wantTiers(t, inv, map[string]string{"xai": TierCalled})
+}

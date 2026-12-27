@@ -128,7 +128,7 @@ var providers = []provider{
 		Py: []string{"langchain_deepseek"}, NPM: []string{"@ai-sdk/deepseek"}, Env: []string{"DEEPSEEK_API_KEY"}, Hosts: []string{`api\.deepseek\.com`}, Web: []string{`chat\.deepseek\.com`},
 		Calls: []string{`\bChatDeepSeek\(`}},
 	{ID: "xai", Name: "xAI", Kind: "llm",
-		Py: []string{"xai_sdk", "langchain_xai"}, NPM: []string{"@ai-sdk/xai"}, Env: []string{"XAI_API_KEY"}, Hosts: []string{`api\.x\.ai`},
+		Py: []string{"xai_sdk", "langchain_xai"}, NPM: []string{"@ai-sdk/xai", "@grok/sdk"}, Env: []string{"XAI_API_KEY"}, Hosts: []string{`api\.x\.ai`, `api\.grok\.com`},
 		Calls: []string{`\bChatXAI\(`}},
 	{ID: "perplexity", Name: "Perplexity", Kind: "llm",
 		Py: []string{"langchain_perplexity"}, NPM: []string{"@ai-sdk/perplexity"}, Env: []string{"PERPLEXITY_API_KEY", "PPLX_API_KEY"}, Hosts: []string{`api\.perplexity\.ai`},
