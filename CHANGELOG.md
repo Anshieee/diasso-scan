@@ -2,6 +2,10 @@
 
 All notable changes to Diasso Scan, called ai-inventory before v0.4.0. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- Perplexity's own SDKs are now detected. The Python package `perplexityai` (imported as `perplexity`) and the npm package `@perplexity-ai/perplexity_ai` now produce a Perplexity row, so an app that calls Perplexity through its own SDK is reported as "Called in code" instead of missed. (#77)
+
 ## v0.5.16 (2026-12-26)
 
 The AI SDK's evaluate call, base URL defaults read by name, `from google import genai`, and fewer calls read out of text. Rules are at version 22, so a diff against an older baseline prints a rules note.
