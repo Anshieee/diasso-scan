@@ -4,6 +4,9 @@ All notable changes to Diasso Scan, called ai-inventory before v0.4.0. Versions 
 
 ## Unreleased
 
+- Building a vendor SDK's configuration object is not a call. `genai.types.GenerateContentConfig(temperature=0.2)` sends nothing, but a file that only set request options reported the vendor as a subprocessor, which is the expensive direction to be wrong in for a compliance inventory. A call whose namespace is `types`, `config` or `errors` is now read as configuration, whether the namespace is the name the file binds (`from google.genai import types`) or the first step of the chain (`from google import genai` then `genai.types.…`). The same exclusion already applied when those names were imported (#44).
+- SambaNova's own SDK is a call. `SambaNova(...)` from the `sambanova` package on PyPI or npm gives a SambaNova Cloud row at "called in code". Before, such an app had no AI provider row, only the key name under "not called in code". #79
+- xAI is detected from the `@grok/sdk` npm package and from OpenAI-compatible clients pointed at `api.grok.com` (the host used by the current xAI quickstart). `api.x.ai` still counts. (#76)
 - Perplexity's own SDKs are now detected. The Python package `perplexityai` (imported as `perplexity`) and the npm package `@perplexity-ai/perplexity_ai` now produce a Perplexity row, so an app that calls Perplexity through its own SDK is reported as "Called in code" instead of missed. (#77)
 
 ## v0.5.16 (2026-12-26)
