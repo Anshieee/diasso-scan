@@ -13,6 +13,7 @@ var gemProviders = map[string]string{
 	"mistral-ai": "mistral", "groq": "groq", "replicate-ruby": "replicate", "weaviate-ruby": "weaviate", "milvus": "milvus",
 	"ollama-ai": "ollama", "voyageai": "voyage", "firecrawl": "firecrawl", "firecrawl-sdk": "firecrawl", "langfuse": "langfuse",
 	"langfuse-ruby": "langfuse", "neighbor": "pgvector", "pgvector": "pgvector", "omniai-openai": "openai", "omniai-anthropic": "anthropic",
+	"serpapi": "serpapi", "turbopuffer": "turbopuffer",
 }
 
 var gemDeclaration = regexp.MustCompile(`^\s*gem\s+(?:"([\w.-]+)"|'([\w.-]+)')\s*(?:,|#|$)`)

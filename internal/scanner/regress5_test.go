@@ -184,3 +184,12 @@ func TestBasetenOpenAICompat(t *testing.T) {
 		t.Errorf("openai should not be marked called when base_url points to inference.baseten.co")
 	}
 }
+
+func TestXaiOldOfficialSDK(t *testing.T) {
+	inv, _ := scanTree(t, map[string]string{
+		"package.json": `{"dependencies":{"@xai-official/sdk":"0.2.14"}}`,
+		"index.ts": "import { Grok } from '@xai-official/sdk';\n\nconst client = new Grok();\n" +
+			"const response = await client.responses.create({\n  model: 'grok-4.7',\n  input: 'Say in one sentence why the sea is blue.',\n});\nconsole.log(response.toText());\n",
+	})
+	wantTiers(t, inv, map[string]string{"xai": TierCalled})
+}
