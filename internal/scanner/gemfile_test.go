@@ -59,3 +59,17 @@ func TestGemfileCRLF(t *testing.T) {
 		t.Errorf("unexpected providers: %v", inv.Providers)
 	}
 }
+
+func TestGemfileSerpAPIAndTurbopuffer(t *testing.T) {
+	inv, _ := scanTree(t, map[string]string{
+		"Gemfile": "gem \"serpapi\"\n",
+		"app.rb":  "require 'serpapi'\nclient = SerpApi::Client.new(engine: 'google', api_key: ENV['SERPAPI_API_KEY'])\nresults = client.search(q: 'coffee')\n",
+	})
+	wantTiers(t, inv, map[string]string{"serpapi": TierCalled})
+
+	inv, _ = scanTree(t, map[string]string{
+		"Gemfile": "gem \"turbopuffer\", \"~> 2.13.0\"\n",
+		"app.rb":  "require \"turbopuffer\"\ntpuf = Turbopuffer::Client.new(api_key: ENV[\"TURBOPUFFER_API_KEY\"], region: \"gcp-us-central1\")\n",
+	})
+	wantTiers(t, inv, map[string]string{"turbopuffer": TierCalled})
+}

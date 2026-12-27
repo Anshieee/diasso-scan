@@ -273,7 +273,7 @@ var providers = []provider{
 	{ID: "serpapi", Name: "SerpAPI (Google search API)", Kind: "web", Go: []string{"github.com/serpapi/serpapi-golang"},
 		Py: []string{"serpapi", "serpapi_search_tools"}, Pip: []string{"google-search-results"}, NPM: []string{"serpapi", "google-search-results-nodejs"},
 		Env: []string{"SERPAPI_API_KEY", "SERP_API_KEY"}, Hosts: []string{`serpapi\.com`},
-		Calls: []string{`\bSerpAPIWrapper\(`}},
+		Calls: []string{`\bSerpAPIWrapper\(`, `\bSerpApi::Client\.new\b`}},
 	// The Custom Search JSON API is www.googleapis.com/customsearch/... (see
 	// pathVendor): the shared googleapis.com host alone names no vendor.
 	{ID: "google-pse", Name: "Google Programmable Search (Custom Search JSON API)", Kind: "web",
@@ -401,7 +401,8 @@ var providers = []provider{
 	{ID: "azure-search", Name: "Azure AI Search", Kind: "vector-db", Py: []string{"azure.search.documents"}, NPM: []string{"@azure/search-documents"},
 		Hosts: []string{`[a-z0-9-]+\.search\.windows\.net`}, Calls: []string{`\bAzure(?:AI)?Search(?:VectorStore)?\(`}},
 	{ID: "turbopuffer", Name: "turbopuffer", Kind: "vector-db", Go: []string{"github.com/turbopuffer/turbopuffer-go"}, Py: []string{"turbopuffer"}, NPM: []string{"@turbopuffer/turbopuffer"},
-		Env: []string{"TURBOPUFFER_API_KEY"}, Hosts: []string{`(?:[a-z0-9-]+\.)?turbopuffer\.com`}},
+		Env: []string{"TURBOPUFFER_API_KEY"}, Hosts: []string{`(?:[a-z0-9-]+\.)?turbopuffer\.com`},
+		Calls: []string{`\bTurbopuffer::Client\.new\b`}},
 
 	// pgvector is a Postgres extension: embeddings stay in your own database
 	// (bench Q2). Listed under AI-18, never as a subprocessor.
